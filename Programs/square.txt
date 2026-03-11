@@ -1,0 +1,4 @@
+LOAD A 9
+MUL A A
+PRINT A
+HALT

@@ -1,0 +1,22 @@
+;FIBONACCI PROGRAM
+;-----------------
+;Sequence: 1, 1, 2, 3, 5, 8, 13, 21, 34, 55, 89...
+;
+;Change C on line 2 to control how far it goes:
+;  C = 1  →  output: 2
+;  C = 2  →  output: 5
+;  C = 3  →  output: 13
+;  C = 4  →  output: 34
+;  C = 5  →  output: 89
+;  C = 6  →  output: 233
+LOAD A 0
+LOAD B 1
+LOAD C 5
+CMP C 0
+JZ 9
+ADD A B
+ADD B A
+SUB C 1
+JMP 3
+PRINT B
+HALT

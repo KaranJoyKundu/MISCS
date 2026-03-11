@@ -1,0 +1,18 @@
+# Compiled output
+*.exe
+*.o
+*.obj
+*.out
+
+# Logs (auto-generated at runtime)
+logs/log.txt
+
+# IDE and editor files
+.vscode/
+*.cbp
+*.layout
+*.depend
+
+# Windows system files
+Thumbs.db
+Desktop.ini

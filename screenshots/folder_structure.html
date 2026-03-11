@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;700&family=Space+Grotesk:wght@400;600;700&display=swap');
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    background: #0d1117;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    padding: 40px;
+    font-family: 'JetBrains Mono', monospace;
+  }
+
+  .card {
+    background: #161b22;
+    border: 1px solid #30363d;
+    border-radius: 12px;
+    width: 520px;
+    overflow: hidden;
+    box-shadow: 0 8px 48px rgba(0,0,0,0.6);
+  }
+
+  .titlebar {
+    background: #21262d;
+    border-bottom: 1px solid #30363d;
+    padding: 14px 20px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+
+  .dots { display: flex; gap: 7px; }
+  .dot {
+    width: 12px; height: 12px;
+    border-radius: 50%;
+  }
+  .dot.r { background: #ff5f57; }
+  .dot.y { background: #febc2e; }
+  .dot.g { background: #28c840; }
+
+  .title-text {
+    font-family: 'Space Grotesk', sans-serif;
+    color: #8b949e;
+    font-size: 13px;
+    font-weight: 600;
+    letter-spacing: 0.5px;
+    margin-left: 4px;
+  }
+
+  .tree {
+    padding: 28px 32px 32px 32px;
+  }
+
+  .project-title {
+    font-family: 'Space Grotesk', sans-serif;
+    color: #e6edf3;
+    font-size: 15px;
+    font-weight: 700;
+    margin-bottom: 18px;
+    letter-spacing: 0.3px;
+  }
+
+  .row {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 5px 0;
+  }
+
+  .indent1 { padding-left: 20px; }
+  .indent2 { padding-left: 40px; }
+
+  .icon { font-size: 15px; width: 18px; text-align: center; }
+
+  .name {
+    font-size: 13.5px;
+    font-weight: 600;
+    color: #e6edf3;
+  }
+
+  .name.folder  { color: #79c0ff; }
+  .name.c       { color: #f0883e; }
+  .name.md      { color: #56d364; }
+  .name.txt     { color: #a5d6ff; }
+  .name.git     { color: #8b949e; }
+  .name.exe     { color: #ff7b72; }
+  .name.obj     { color: #ff7b72; }
+  .name.log     { color: #d2a8ff; }
+  .name.license { color: #e3b341; }
+  .name.png     { color: #a5d6ff; }
+
+  .comment {
+    font-size: 11.5px;
+    color: #484f58;
+    margin-left: 6px;
+    font-style: italic;
+  }
+
+  .divider {
+    border: none;
+    border-top: 1px solid #21262d;
+    margin: 14px 0;
+  }
+
+  .badge {
+    margin-top: 20px;
+    padding-top: 16px;
+    border-top: 1px solid #21262d;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+
+  .badge-left {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 11px;
+    color: #484f58;
+    font-weight: 600;
+    letter-spacing: 0.5px;
+    text-transform: uppercase;
+  }
+
+  .badge-right {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 11px;
+    color: #484f58;
+    font-weight: 600;
+  }
+</style>
+</head>
+<body>
+<div class="card">
+  <div class="titlebar">
+    <div class="dots">
+      <div class="dot r"></div>
+      <div class="dot y"></div>
+      <div class="dot g"></div>
+    </div>
+    <span class="title-text">MISCS — Project Structure</span>
+  </div>
+
+  <div class="tree">
+    <div class="project-title">📁 MISCS/</div>
+
+    <div class="row indent1">
+      <span class="icon">📄</span>
+      <span class="name c">miscs.c</span>
+      <span class="comment">← source code</span>
+    </div>
+    <div class="row indent1">
+      <span class="icon">⚙️</span>
+      <span class="name exe">miscs.exe</span>
+      <span class="comment">← compiled executable</span>
+    </div>
+    <div class="row indent1">
+      <span class="icon">⚙️</span>
+      <span class="name obj">miscs.obj</span>
+      <span class="comment">← compiler object file</span>
+    </div>
+    <div class="row indent1">
+      <span class="icon">📝</span>
+      <span class="name md">README.md</span>
+      <span class="comment">← project documentation</span>
+    </div>
+    <div class="row indent1">
+      <span class="icon">📜</span>
+      <span class="name license">LICENSE</span>
+      <span class="comment">← MIT license</span>
+    </div>
+    <div class="row indent1">
+      <span class="icon">🔧</span>
+      <span class="name git">.gitignore</span>
+      <span class="comment">← git exclusions</span>
+    </div>
+
+    <hr class="divider">
+
+    <div class="row indent1">
+      <span class="icon">📂</span>
+      <span class="name folder">programs/</span>
+      <span class="comment">← instruction text files</span>
+    </div>
+
+    <div class="row indent2"><span class="icon">📄</span><span class="name txt">add.txt</span></div>
+    <div class="row indent2"><span class="icon">📄</span><span class="name txt">average.txt</span></div>
+    <div class="row indent2"><span class="icon">📄</span><span class="name txt">countdown.txt</span></div>
+    <div class="row indent2"><span class="icon">📄</span><span class="name txt">div.txt</span></div>
+    <div class="row indent2"><span class="icon">📄</span><span class="name txt">even_odd.txt</span></div>
+    <div class="row indent2"><span class="icon">📄</span><span class="name txt">factorial.txt</span></div>
+    <div class="row indent2"><span class="icon">📄</span><span class="name txt">fibonacci.txt</span></div>
+    <div class="row indent2"><span class="icon">📄</span><span class="name txt">gcd.txt</span></div>
+    <div class="row indent2"><span class="icon">📄</span><span class="name txt">max.txt</span></div>
+    <div class="row indent2"><span class="icon">📄</span><span class="name txt">min.txt</span></div>
+    <div class="row indent2"><span class="icon">📄</span><span class="name txt">mod.txt</span></div>
+    <div class="row indent2"><span class="icon">📄</span><span class="name txt">mul.txt</span></div>
+    <div class="row indent2"><span class="icon">📄</span><span class="name txt">mul_using_add.txt</span></div>
+    <div class="row indent2"><span class="icon">📄</span><span class="name txt">percentage.txt</span></div>
+    <div class="row indent2"><span class="icon">📄</span><span class="name txt">power.txt</span></div>
+    <div class="row indent2"><span class="icon">📄</span><span class="name txt">program.txt</span></div>
+    <div class="row indent2"><span class="icon">📄</span><span class="name txt">quotient_remainder.txt</span></div>
+    <div class="row indent2"><span class="icon">📄</span><span class="name txt">square.txt</span></div>
+    <div class="row indent2"><span class="icon">📄</span><span class="name txt">sub.txt</span></div>
+    <div class="row indent2"><span class="icon">📄</span><span class="name txt">sum_of_n_numbers.txt</span></div>
+    <div class="row indent2"><span class="icon">📄</span><span class="name txt">triangle_area.txt</span></div>
+
+    <hr class="divider">
+
+    <div class="row indent1">
+      <span class="icon">📂</span>
+      <span class="name folder">logs/</span>
+      <span class="comment">← auto-generated at runtime</span>
+    </div>
+    <div class="row indent2">
+      <span class="icon">📄</span>
+      <span class="name log">log.txt</span>
+      <span class="comment">← execution log</span>
+    </div>
+
+    <hr class="divider">
+
+    <div class="row indent1">
+      <span class="icon">📂</span>
+      <span class="name folder">screenshots/</span>
+      <span class="comment">← README images</span>
+    </div>
+    <div class="row indent2"><span class="icon">🖼️</span><span class="name png">terminal_output.png</span></div>
+    <div class="row indent2"><span class="icon">🖼️</span><span class="name png">log_output.png</span></div>
+    <div class="row indent2"><span class="icon">🖼️</span><span class="name png">folder_structure.png</span></div>
+    <div class="row indent2"><span class="icon">🌐</span><span class="name md">folder_structure.html</span><span class="comment">← source for screenshot</span></div>
+
+    <div class="badge">
+      <span class="badge-left">Karan Joy Kundu · KUET · ECE · Batch 2024</span>
+      <span class="badge-right">March 10, 2026</span>
+    </div>
+  </div>
+</div>
+</body>
+</html>
